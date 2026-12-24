@@ -6,10 +6,8 @@
  */
 (function () {
   "use strict";
-  // 静态演示默认显示中文界面；用户手动切过语言则尊重其选择。
-  try {
-    if (!localStorage.getItem("pa_lang")) localStorage.setItem("pa_lang", "zh");
-  } catch (_) {}
+  // 语言由 i18n.js 自动判定：localStorage.pa_lang（手动切换）> navigator.language（系统/浏览器语言，zh 开头用中文）> 英文。
+  // 这里不预写 pa_lang，以便中文系统显示中文、其他系统显示英文。
 
   // 无后端时没有真实磁盘占用：隐藏磁盘占用条，并把在线状态标为离线/静态演示。
   var st = document.createElement("style");
